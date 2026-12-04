@@ -4,7 +4,8 @@ project = "Arithmetic Trace Rigidity"
 author = ""
 copyright = ""
 
-extensions = ["sphinx.ext.mathjax"]
+extensions = ["sphinx.ext.mathjax", "myst_parser"]
+myst_enable_extensions = ["dollarmath"]
 templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
@@ -17,6 +18,13 @@ math_eqref_format = "({number})"
 html_theme = "furo"
 html_title = project
 html_baseurl = "https://sashakolpakov.github.io/arithmetic-trace-rigidity/"
+# Serve only these three generated files from the site root. Readers can
+# bookmark the PDFs independently of the changing Git tree.
+html_extra_path = [
+    "../manuscripts/compact-trace-rigidity.pdf",
+    "../manuscripts/trace-gap-companion.pdf",
+    "../manuscripts/positive-trace-gap.pdf",
+]
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 html_show_sourcelink = True

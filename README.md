@@ -9,9 +9,12 @@ the linear-growth and, by an elementary covering argument, bounded-clustering
 conclusions.  The theorem is stated for all compact lattices,
 including orbifold groups.
 
-Nikolay Bogachev is the author of *Proof of the Positive Trace Gap
-Conjecture*.  The focused and companion manuscripts are unattributed working
-papers and do not assert individual or collective authorship.
+The revised compact manuscript carries the byline **Nikolay Bogachev and Alexander
+Kolpakov**, in the order given in their November draft. It brings that draft's
+determinant argument together with the earlier trace-graph proof. The authors'
+account of Bogachev's earlier reductions and the role of OpenAI Codex appears
+in the paper. Bogachev is the sole author of *Proof of the Positive Trace Gap
+Conjecture*. The algebraic-group companion is an unattributed working paper.
 
 This is a **pre-release research repository**, not a substitute for expert
 review.  The TeX sources build, the principal references have been
@@ -28,17 +31,19 @@ and trace-graph estimates, the deduction of arithmeticity, and the part of
 the argument checked in Lean.  It links each discussion to the complete
 manuscripts.
 
+**[Read the proof-to-Lean map](https://sashakolpakov.github.io/arithmetic-trace-rigidity/MANUSCRIPT_MAP.html)** · [Formal sources](formal/) · [Release manifest](release/RELEASE_MANIFEST.md)
+
 ## Entry points
 
 | Item | Contents |
 |---|---|
-| [`paper/compact-trace-rigidity.pdf`](paper/compact-trace-rigidity.pdf) ([TeX](paper/compact-trace-rigidity.tex)) | Unattributed working paper, *Trace Sparsity and Arithmeticity for Compact Hyperbolic Surfaces*.  This is the focused proof and the recommended starting point. |
-| [`paper/trace-gap-companion.pdf`](paper/trace-gap-companion.pdf) ([TeX](paper/trace-gap-companion.tex)) | Unattributed working paper, *Kummer Division, Polynomial Secants, and Trace Rigidity*. This develops the wider algebraic-group theory, auxiliary theorems, countermodels, and approaches not used in the focused proof. |
-| [`paper/positive-trace-gap.pdf`](paper/positive-trace-gap.pdf) ([TeX](paper/positive-trace-gap.tex)) | Nikolay Bogachev, *Proof of the Positive Trace Gap Conjecture*.  This proves the positive-gap characterization and supplies the square-root/commensurator starting point for the companion manuscript and the broader project. |
+| [`manuscripts/compact-trace-rigidity.pdf`](https://sashakolpakov.github.io/arithmetic-trace-rigidity/compact-trace-rigidity.pdf) ([TeX](manuscripts/compact-trace-rigidity.tex)) | Nikolay Bogachev and Alexander Kolpakov, *Trace growth and arithmeticity of compact hyperbolic surfaces*.  This is the focused proof and the recommended starting point. |
+| [`manuscripts/trace-gap-companion.pdf`](https://sashakolpakov.github.io/arithmetic-trace-rigidity/trace-gap-companion.pdf) ([TeX](manuscripts/trace-gap-companion.tex)) | Unattributed working paper, *Kummer Division, Polynomial Secants, and Trace Rigidity*. This develops the wider algebraic-group theory, auxiliary theorems, countermodels, and approaches not used in the focused proof. |
+| [`manuscripts/positive-trace-gap.pdf`](https://sashakolpakov.github.io/arithmetic-trace-rigidity/positive-trace-gap.pdf) ([TeX](manuscripts/positive-trace-gap.tex)) | Nikolay Bogachev, *Proof of the Positive Trace Gap Conjecture*.  This proves the positive-gap characterization and supplies the square-root/commensurator starting point for the companion manuscript and the broader project. |
 | [`formal/`](formal/) | Lean proofs of selected algebraic and combinatorial calculations and of the abstract implication structure of the focused manuscript. |
 
 All three manuscripts use the single audited BibTeX database
-[`paper/biblio.bib`](paper/biblio.bib).
+[`manuscripts/biblio.bib`](manuscripts/biblio.bib).
 
 The focused manuscript can be read independently of the companion and states
 every external theorem used in its proof.  The companion is useful for the Hilbert--90 interpretation of
@@ -56,6 +61,7 @@ checks:
 - the quadratic identity for the pair
   \((\operatorname{tr}g,\operatorname{tr}(a_mg))\) and its Fricke
   factorization;
+- the determinant identity and the finite Cauchy–Schwarz count for the scalar modulus;
 - the finite-fiber Chinese-remainder count for length-two paths in the trace
   graph;
 - the exact order of the `m`, `theta`, `epsilon`, and `N` limits and the
@@ -64,8 +70,8 @@ checks:
   Thurston-rigidity, Takeuchi, finite-covolume, and finite-index inputs to the
   compact Schmutz and Sarnak conclusions.
 
-The accompanying tables record four distinct checks: the formal hypotheses
-are logically consistent; each hypothesis has the stated meaning in the
+The accompanying tables record four distinct checks: the original ordered local and arithmetic inputs
+have a finite model; each hypothesis has the stated meaning in the
 manuscript; each cited theorem is used in a form that follows from its source;
 and Lean verifies the deduction once those hypotheses are supplied.  The
 project does not attempt to formalize Roth's theorem, superapproximation,
@@ -79,24 +85,25 @@ manuscript.  A table matching Lean declarations with the manuscript is in
 
 ## Research and audit records
 
-- [`STATUS.md`](STATUS.md) records the proof status of each theorem and its
+- [`STATUS.md`](research/STATUS.md) records the proof status of each theorem and its
   relation to existing literature.
-- [`AUDIT_LOG.md`](AUDIT_LOG.md) records the proof, reference, language, and
+- [`AUDIT_LOG.md`](audit/AUDIT_LOG.md) records the proof, reference, language, and
   release audits, together with the scope of the Lean verification.
-- [`PROVENANCE_INFLUENCE_LEDGER.md`](PROVENANCE_INFLUENCE_LEDGER.md) separates
+- [`PROVENANCE_INFLUENCE_LEDGER.md`](audit/PROVENANCE_INFLUENCE_LEDGER.md) separates
   ideas present in Bogachev's manuscript from ideas introduced during the
   subsequent development and assesses their strategic influence.
-- [`FUTURE_GOALS.md`](FUTURE_GOALS.md) ranks nearby Sarnak-related problems by
+- [`FUTURE_GOALS.md`](research/FUTURE_GOALS.md) ranks nearby Sarnak-related problems by
   mathematical significance and estimated tractability.
-- [`PRE_RELEASE_CHECKLIST.md`](PRE_RELEASE_CHECKLIST.md) is the operative
+- [`PRE_RELEASE_CHECKLIST.md`](release/PRE_RELEASE_CHECKLIST.md) is the operative
   release plan.  Unchecked or blocked items are not silently waived.
-- [`RELEASE_MANIFEST.md`](RELEASE_MANIFEST.md) records the current candidate's
+- [`RELEASE_MANIFEST.md`](release/RELEASE_MANIFEST.md) records the current candidate's
   artifact hashes, toolchain, and verification result.
 
-The remaining proof notes give details for individual steps in the longer
-argument and record the checks made during its preparation.  Each manuscript
-is authoritative for its own statements; `STATUS.md` records the status of
-the additional results and alternative approaches.
+The [proof notes](notes/) give detailed derivations for individual steps.
+The [research records](research/) cover related questions and alternative
+arguments. The [audit history](audit/) records the mathematical and formal
+reviews. The [release directory](release/) contains the manifest and
+submission records. The verification scripts are in [scripts](scripts/).
 
 ## Rebuilding
 
@@ -133,17 +140,17 @@ To build them separately:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -outdir=paper paper/compact-trace-rigidity.tex
+  -outdir=manuscripts manuscripts/compact-trace-rigidity.tex
 
 latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -outdir=paper paper/trace-gap-companion.tex
+  -outdir=manuscripts manuscripts/trace-gap-companion.tex
 
 latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -outdir=paper paper/positive-trace-gap.tex
+  -outdir=manuscripts manuscripts/positive-trace-gap.tex
 ```
 
 BibTeX resolves every citation in these commands from
-`paper/biblio.bib`; no manuscript carries a private inline bibliography.
+`manuscripts/biblio.bib`; no manuscript carries a private inline bibliography.
 
 For the formal project:
 
@@ -153,15 +160,20 @@ lake build
 lake env lean TraceSparsity/Main.lean
 ```
 
-The checked-in PDFs are release artifacts; LaTeX intermediates and
-`formal/.lake/` are ignored.  `make clean` removes LaTeX intermediates but
-retains the PDFs.  The root `.latexmkrc` fixes the build epoch and timezone;
-`make verify` rebuilds each paper in an isolated temporary path and requires
-its SHA-256 digest to match the checked-in PDF byte for byte.
+The manuscript sources live in `manuscripts/`. The documentation build
+publishes the three reading PDFs on GitHub Pages. Git ignores those outputs
+alongside TeX intermediates and Lean's build cache. The release manifest
+records the PDF digests for the pinned build environment. Run `make verify`
+to rebuild all three in isolation and compare the hashes.
+
+## Hexagon review
+
+The [Hexagon approval sheet](release/HEXAGON_REVIEW.md) records the proposed byline,
+source files and declarations for review before deposit.
 
 ## Source and release status
 
-All three TeX sources, the shared bibliography, the generated PDFs, and the
+All three TeX sources, the shared bibliography, and the
 formal project are present in the repository.  This is a public pre-release
 rather than a tagged archival release; no repository-wide license is
 asserted.

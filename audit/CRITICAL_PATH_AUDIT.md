@@ -18,7 +18,7 @@ Date: 22 September 2026
 > separately.  These changes are recorded in Audit Round 9 and are not
 > retroactively folded into every historical row of this worksheet.
 
-This worksheet concerns the focused manuscript `paper/compact-trace-rigidity.tex`.
+This worksheet concerns the focused manuscript `manuscripts/compact-trace-rigidity.tex`.
 It deliberately records a stricter status than `STATUS.md`: an item is marked
 closed here only when the focused manuscript contains a complete proof, or a
 precise external theorem is stated and every hypothesis used in the

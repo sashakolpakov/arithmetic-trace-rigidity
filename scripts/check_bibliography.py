@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / "paper"
+PAPER = ROOT / "manuscripts"
 MANUSCRIPTS = (
     PAPER / "compact-trace-rigidity.tex",
     PAPER / "trace-gap-companion.tex",
@@ -44,7 +44,7 @@ def main() -> int:
         if r"\begin{thebibliography}" in source:
             failures.append(f"{relative}: inline thebibliography remains")
         if r"\bibliography{biblio}" not in source:
-            failures.append(f"{relative}: does not select paper/biblio.bib")
+            failures.append(f"{relative}: does not select manuscripts/biblio.bib")
         if r"\bibliographystyle{" not in source:
             failures.append(f"{relative}: no BibTeX style declared")
         local: set[str] = set()

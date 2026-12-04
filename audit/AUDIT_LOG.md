@@ -563,3 +563,53 @@ Status: complete on 9 October 2026.
   Markdown links, and bibliography, final TeX log, manifest, and isolated
   byte-for-byte PDF reproduction checks. The manuscript sources and PDFs
   were unchanged by this worked-audit addition. `git diff --check` passed.
+
+## Round 14 — reconciliation of the compact trace proofs
+
+4 December 2026. The starting repository revision was `2dc9627`. The
+November 16 archive supplied by Bogachev had SHA-256
+`2366abcdc834bd9f17a5ded6cfe5dc7aeb9265686314dff9b81dfb23949b5012`.
+Its TeX byline, PDF metadata and README agree on Nikolay Bogachev followed
+by Alexander Kolpakov. The earlier unattributed paper cited by the
+positive-gap manuscript is now linked at its October revision.
+
+| Point compared | Mathematical check |
+|---|---|
+| Choice of modulus | The graph proof uses the product of consecutive terms. The November argument uses their difference of squares, the single term of odd index. In each proof Roth and congruence counting must refer to the same prime-to-`S` ideal. |
+| Persistence of collisions | Squared-trace equality at the original projective character persists at the specialization. Each squared value has at most two signed lifts. Counting signed values at the specialization avoids assigning a unique specialized sign to an original projective trace. |
+| Congruence image | Adelic openness gives the full product after deleting finitely many prime factors. The determinant count uses this to give every residue class a lower bound, including classes with nonregular trace. |
+| Dependence on the radius | First fix the recurrence index, Roth tolerance and correction slope. Then choose the norm-ball slope large enough for uniform coset counting. At critical trace growth each of the two supports contributes only a subexponential excess. The common ball-volume factor cancels before taking the limit in the moving parameter. |
+| Error coefficients | A coefficient of the short-correction slope may depend on the recurrence index and Roth tolerance. It is fixed when that slope tends to zero. The determinant Lean deduction permits this dependence. |
+| Marked length comparison | One algebraic specialization supplies the height bounds for all square-subgroup elements. Applying them to squares compares the lengths of all marked words. After Thurston identifies the surfaces, the same local sums yield Takeuchi's trace conditions. |
+| Scope of Lean | Finite algebraic and counting steps and conditional implications are formal statements. The existence of suitable moving elements, Roth and spectral estimates at the required ideals, uniform fibers, specialization, and the geometric and arithmetic criteria require the arguments and sources in the manuscript. |
+
+The [approval sheet](../release/HEXAGON_REVIEW.md) records the proposed public metadata
+and the human declarations for this paper. An anonymous public API read
+confirmed the available fields. The repository ignores the key, local
+settings, and private staging and receipt directories.
+
+A second reading after integration checked Propositions 8.1 and 8.2 against
+their Lean counterparts and followed the same specialization through Section 10.
+As a finite check of the residue argument, enumeration over the rings of
+integers modulo 4, 8, 9, 12 and 15 verified the lower bound on each trace
+fiber and the scalar identity for indices 3, 4 and 5. The example modulo 55
+in the text illustrates why the scalar can have different signs at different
+prime factors. Visual inspection covered the title page and pages 29–33,
+including both determinant estimates, the comparison of coefficients and the
+trace-field example.
+
+The final `make verify` passed. All three PDFs reproduced byte for byte,
+the strict documentation and final TeX logs passed, and the 3,015-job Lean
+build completed. The source scan covered 14 project files. All 74 audited
+declarations compiled with only the documented standard axioms.
+
+## Repository layout and public proof map
+
+The December revision groups manuscript sources, formal work, proof notes,
+research records, audits and release metadata in their own directories.
+The Pages build compiles the reading PDFs from source. The Git index check
+rejects local settings, build caches, TeX outputs and Lean objects matched
+by the repository ignore rules. The published proof map includes the
+canonical formal map and a checked index of all 74 audited declarations.
+Each index entry resolves to a Lean module and a label in the focused
+manuscript.

@@ -4,7 +4,7 @@ Overview and notation
 Three texts serve different purposes.
 
 * The **focused manuscript** proves the compact trace-sparsity theorem and is
-  the shortest route through the argument.
+  the starting point for both the product-modulus and determinant-modulus proofs.
 * The **companion manuscript** develops the wider algebraic-group and Kummer
   viewpoint, including the projective square-root map, inner and outer forms,
   auxiliary theorems, and approaches that are not needed for the focused
@@ -67,6 +67,7 @@ order in :math:`B`, mapped through the distinguished splitting, gives a
 lattice in :math:`\mathrm{PSL}_2(\mathbb R)`.  A Fuchsian group is arithmetic
 when it is commensurable with such a lattice.
 
-The final proof does not assume a quaternion algebra in advance.  It first
-forces trace integrality and bounded nondistinguished conjugates; Takeuchi's
-criterion then supplies arithmeticity.
+At an algebraic specialization, the square subgroup has a quaternion model
+over its trace field. The height estimate then forces integral traces and
+bounded nondistinguished conjugates. These are the conditions needed to
+apply Takeuchi's arithmeticity criterion.

@@ -2,6 +2,17 @@
 
 Audit date: 9 October 2026.
 
+The October audit below applies to the product-modulus argument. In the
+November determinant draft the coefficients of θ may depend on the already
+fixed index N and Roth loss ε. The revised manuscript obtains the stronger
+uniform coefficients inside the height and displacement parentheses for both
+moduli. The new declaration
+`coefficientBound_with_varying_error_constants` fixes ε before sending θ to
+zero, so those coefficients disappear before ε changes. The declaration
+`determinant_height_of_estimates` applies that argument after the moving
+scale tends to infinity. The field-by-field map for both proofs is in
+[MANUSCRIPT_MAP.md](MANUSCRIPT_MAP.md).
+
 This audit compares one English argument with its Lean signatures, constructs
 satisfying examples, and proves counterexamples to incorrect changes in its
 hypotheses or conclusion. External mathematical results are accepted as inputs.
@@ -18,19 +29,19 @@ The examples supplement the statement comparison and the general proofs.
 
 The source is the proof of Theorem `thm:local-expansion`, in Section
 `sec:proof-local` of
-[the focused manuscript](../paper/compact-trace-rigidity.tex).
+[the focused manuscript](../manuscripts/compact-trace-rigidity.tex).
 Fix the original and specialized characters and the element under study, and set
 
-\[
+$$
 J=\mathcal J_{k_y}(\operatorname{Tr}_y b),\qquad L=\ell_x(b).
-\]
+$$
 
 The manuscript first obtains an eventual estimate of the form
 
-\[
+$$
 (2N-4-\varepsilon)\bigl(mJ-O(\theta m)-O(1)\bigr)
 \le \frac{2N-1}{2}\bigl(mL+O(\theta m)+O(1)\bigr)+o(m).
-\]
+$$
 
 It fixes `N`, then `ε`, then sufficiently small positive `θ` and the auxiliary
 data. It sends `m` to infinity before changing `θ`, then sends `θ` and `ε` to
@@ -111,11 +122,11 @@ checks test the interpretation and the possible mistakes listed in the table.
 
 There is also a complete classification, proved in Lean:
 
-\[
+$$
 L\ge0\quad\Longrightarrow\quad
 \Bigl(\bigl[\forall N\ge3,\ (2N-4)J\le ((2N-1)/2)L\bigr]
 \quad\Longleftrightarrow\quad J\le L/2\Bigr).
-\]
+$$
 
 This is `all_coefficients_iff_half`. Thus the positive tests cover an entire
 region of real inputs, not just a finite grid. `every_violation_has_a_failing_index`

@@ -2,11 +2,11 @@
 
 > **Editorial status.** This is the exploratory working note.  Its claims have
 > been audited, corrected, and distilled in
-> [`paper/trace-gap-companion.pdf`](paper/trace-gap-companion.pdf), with a
+> [`manuscripts/trace-gap-companion.pdf`](https://sashakolpakov.github.io/arithmetic-trace-rigidity/trace-gap-companion.pdf), with a
 > theorem-by-theorem ledger in [`STATUS.md`](STATUS.md).  Cite or circulate the
 > companion memorandum rather than this file.  In particular, the literature
 > table below is a dated 21 September snapshot and predates the compact result
-> claimed in [`paper/compact-trace-rigidity.pdf`](paper/compact-trace-rigidity.pdf).
+> claimed in [`manuscripts/compact-trace-rigidity.pdf`](https://sashakolpakov.github.io/arithmetic-trace-rigidity/compact-trace-rigidity.pdf).
 
 ## Purpose and scope of this dated research note
 
@@ -884,7 +884,7 @@ For bounded clustering, the obstruction is the manuscript's Fricke example. Arit
 
 ### Trace growth and arithmeticity
 
-- N. Bogachev, *Proof of the Positive Trace Gap Conjecture* ([PDF](paper/positive-trace-gap.pdf); [TeX](paper/positive-trace-gap.tex)).
+- N. Bogachev, *Proof of the Positive Trace Gap Conjecture* ([PDF](https://sashakolpakov.github.io/arithmetic-trace-rigidity/positive-trace-gap.pdf); [TeX](../manuscripts/positive-trace-gap.tex)).
 - P. Sarnak, [*Arithmetic Quantum Chaos*](https://web.math.princeton.edu/sarnak/Arithmetic%20Quantum%20Chaos.pdf), especially the bounded-clustering discussion.
 - W. Luo and P. Sarnak, [*Number variance for arithmetic hyperbolic surfaces*](https://doi.org/10.1007/BF02099785).
 - P. Schmutz, [*Arithmetic groups and the length spectrum of Riemann surfaces*](https://archive.mpim-bonn.mpg.de/id/eprint/1283/), the source of the linear-growth and positive-gap formulations.

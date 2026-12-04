@@ -40,16 +40,16 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="arithmetic-trace-rigidity-") as raw:
         build_root = Path(raw)
-        build_paper = build_root / "paper"
+        build_paper = build_root / "manuscripts"
         build_paper.mkdir()
         # Do not preserve mtimes: this must model a fresh checkout as well as
         # a different absolute path.
         shutil.copyfile(ROOT / ".latexmkrc", build_root / ".latexmkrc")
-        shutil.copyfile(ROOT / "paper" / "biblio.bib", build_paper / "biblio.bib")
+        shutil.copyfile(ROOT / "manuscripts" / "biblio.bib", build_paper / "biblio.bib")
 
         for stem in PAPERS:
-            source = ROOT / "paper" / f"{stem}.tex"
-            expected_pdf = ROOT / "paper" / f"{stem}.pdf"
+            source = ROOT / "manuscripts" / f"{stem}.tex"
+            expected_pdf = ROOT / "manuscripts" / f"{stem}.pdf"
             isolated_source = build_paper / source.name
             shutil.copyfile(source, isolated_source)
 
@@ -84,7 +84,7 @@ def main() -> int:
             if rebuilt != expected:
                 failures.append(
                     f"{stem}: SHA-256 mismatch\n"
-                    f"  checked in: {expected}\n"
+                    f"  local build: {expected}\n"
                     f"  rebuilt:    {rebuilt}"
                 )
             else:

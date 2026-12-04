@@ -11,6 +11,10 @@ Status markers:
 - `[x]` verified in the current release candidate;
 - `[ ]` still to be done.
 
+The checked phases below record the September–October candidate. The
+December compact manuscript has a separate [approval sheet](HEXAGON_REVIEW.md)
+and [audit record](../audit/AUDIT_LOG.md).
+
 ## Execution order
 
 The completed sequence was: merge the common bibliography; audit and build all

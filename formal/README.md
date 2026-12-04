@@ -5,10 +5,14 @@ structure of the focused manuscript.  The final Lean deductions assume
 explicit statements that the manuscript proves using external analytic,
 geometric, and arithmetic theorems.  Those external theories and the
 manuscript's proofs from them are not formalized in Lean.
-It does not formalize `paper/trace-gap-companion.tex` or
-`paper/positive-trace-gap.tex`.
-It formalizes a conditional implication for the torsion-free compact-surface
-case. The manuscript's final Selberg finite-index passage from surfaces to
+It does not formalize `manuscripts/trace-gap-companion.tex` or
+`manuscripts/positive-trace-gap.tex`.
+It formalizes two conditional implications for the torsion-free compact-surface
+case. With estimates from either the product modulus or the determinant
+modulus, Lean derives the height bound and applies it at one chosen algebraic
+specialization. It derives length domination on the full marked group from
+the identity for squares, then proves that every other local summand vanishes
+at that same specialization. The manuscript's final Selberg finite-index passage from surfaces to
 compact orbifolds is not separately formalized.
 
 See `MANUSCRIPT_MAP.md` for the mathematical meaning of each declaration, the
@@ -37,7 +41,8 @@ The files have the following roles:
 
 - `Chebyshev.lean` proves the scalar recurrence, Cassini identity, positive
   and negative scalar projections, and invariant quadratic form. The
-  Cayley--Hamilton realization as matrix traces is not formalized.
+  matrix power and scalar trace identities used for the determinant modulus
+  are proved in `DeterminantModulus.lean`.
 - `Asymptotics.lean` proves that the manuscript's fixed-`N` inequalities,
   with `N ≥ 3` and `0 < ε < 2N - 4`, imply the coefficient `1/2`. It
   also formalizes the exact order: fix `N`, then `ε`, then `θ`, choose
@@ -56,6 +61,20 @@ The files have the following roles:
   with Cauchy--Schwarz in the exact denominator-free form
   `|E|² ≤ |V| M |X₋| |X₊|`.  The surrounding construction of the
   trace graph and its arithmetic residue-class estimates is not formalized.
+- `DeterminantModulus.lean` identifies the determinant with the odd
+  recurrence value, proves the scalar matrix power and its trace relation over
+  any commutative ring, and embeds `R × Rˣ` in each trace fiber over a finite
+  ring. It proves the permuted-residue Cauchy–Schwarz inequality, cancels the
+  ball radius from the two support bounds, and shows that critical growth
+  contributes an excess of order `o(m)` on logarithmic supports of order
+  `O(m)`. The spectral mass and moving-fiber estimates enter as hypotheses.
+- `SingleSpecialization.lean` derives the height bound with error
+  coefficients that may depend on the recurrence index and Roth loss. Its
+  endpoint uses the same algebraic witness throughout. The decomposition
+  into weighted local contributions, Thurston's rigidity statement, lift
+  comparison, the arithmetic consequences of local vanishing, and Takeuchi's
+  criterion enter as hypotheses. Both `arithmetic_from_product_estimates`
+  and `arithmetic_from_determinant_estimates` feed this endpoint.
 - `ExternalInputs.lean` declares structures whose fields state the assumptions
   used later: existence of the moving configurations; either the ordered
   pre-limit estimate or separate post-limit lower and upper mass estimates;
@@ -74,7 +93,8 @@ The files have the following roles:
   finite-index ascent include the finite-covolume and finite-index hypotheses.
 - `LocalExpansion.lean` proves the persistent local-expansion theorem from the
   stated assumptions.
-- `Arithmeticity.lean` proves the following explicitly named conditional
+- `Arithmeticity.lean` retains the October deduction that applies the height
+  theorem again at the original character after proving algebraicity. It proves the following conditional
   implications: `compact_critical_growth_from_inputs`,
   `compact_schmutz_from_inputs`, and `compact_sarnak_from_inputs`, together
   with `*_from_ordered_inputs` versions that retain all pre-limit parameters
@@ -101,10 +121,11 @@ The expected `#print axioms` output contains only Lean's standard logical
 principles used by Mathlib (notably quotient and choice); it must contain no
 project-specific axiom and the source tree must contain no `sorry`.
 
-The recurrence, quadratic-fiber, and length-two-path files give independent
+The determinant count, recurrence, quadratic-fiber, and length-two-path files give independent
 formal proofs of delicate calculations.  The final conditional implications
 do not invoke these declarations; instead, their analytic and arithmetic
 statements are supplied as hypotheses through the assumption structures.  In
 particular, the formal CRT calculation has not been connected to a Lean
-construction of the manuscript's trace graph.  `MANUSCRIPT_MAP.md` states the
-scope of every declaration.
+construction of the manuscript's trace graph.  `MANUSCRIPT_MAP.md` indexes each declaration in the axiom audit by
+source module, manuscript label, and mathematical role. Run
+`make check-manuscript-map` from the repository root to check the correspondence.

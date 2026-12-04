@@ -11,8 +11,8 @@ How the formal proof relates to the manuscript
 
 Four separate checks connect the Lean theorem with the mathematical proof.
 
-1. **Consistency of the hypotheses.**  A finite example shows that all the
-   assumption structures can be filled at once, with positive length and
+1. **Consistency of the hypotheses.**  A finite example realizes the ordered
+   product-modulus and original arithmetic inputs together, with positive length and
    local height at its noncentral element. A second example satisfies
    the formal critical-growth predicate but is declared nonarithmetic.  Thus
    arithmeticity does not follow from that predicate alone.  Neither example
@@ -54,8 +54,9 @@ Lean proves the following calculations rather than accepting them as input:
 Mathematical hypotheses represented in Lean
 --------------------------------------------
 
-The formulation closest to the manuscript uses ``OrderedLocalExpansionInputs`` and
-``ArithmeticInputs``.  Important fields include:
+The October conditional deduction uses ``OrderedLocalExpansionInputs`` and
+``ArithmeticInputs``. Its principal fields are listed below. The joint
+revision also supplies a shared one-specialization deduction for both counts.
 
 .. list-table::
    :header-rows: 1
@@ -82,10 +83,36 @@ The formulation closest to the manuscript uses ``OrderedLocalExpansionInputs`` a
    * - ``linearToCritical`` and ``clusteringToLinear``
      - The two elementary reductions among the three trace hypotheses
 
-The full interpretation table, including the cited results behind assumptions
-that summarize several manuscript steps, is maintained in
-`formal/MANUSCRIPT_MAP.md
-<https://github.com/sashakolpakov/arithmetic-trace-rigidity/blob/main/formal/MANUSCRIPT_MAP.md>`_.
+For the determinant route, ``determinant_recurrence`` identifies the
+determinant of the two shifted forms, and ``scalar_power_of_recurrence_zero``
+records the scalar consequence of a vanishing recurrence coefficient.
+``determinant_trace_residue`` gives the resulting trace congruence and
+``determinant_trace_fiber_lower`` counts trace fibers from below by
+choosing one diagonal entry and one invertible off-diagonal entry.
+``determinant_residue_cauchy`` sums the finite residue-class bounds,
+``determinant_radius_cancellation`` cancels the common radius factor, and
+``critical_log_support`` applies ``critical_support_loss`` to the logarithmic
+support budget under critical growth. Deriving the uniform fiber, sieve and
+coset estimates for a Fuchsian representation remains a manuscript argument.
+
+The two counts share a final deduction, ``arithmetic_of_single_specialization``.
+The product route feeds its persistent height bound into this deduction via
+``arithmetic_from_product_estimates``. On the determinant route,
+``arithmetic_from_determinant_estimates`` takes a
+moving estimate with error coefficients fixed for each recurrence index
+and Roth tolerance. It also uses a single algebraic specialization. Marked
+length domination applied to squares identifies the marked lengths.
+Given a decomposition at that point into the real half-length and a finite
+sum of other nonnegative contributions, Lean deduces that each of the
+other terms is zero. Translating this vanishing into the arithmetic trace
+conditions and applying Takeuchi are explicit input hypotheses. The
+manuscript supplies the link from the finite counting results to a moving
+estimate for each lattice.
+
+The :doc:`MANUSCRIPT_MAP` gives the full interpretation table, including
+the cited results behind assumptions that summarize several steps in the
+manuscript. The :doc:`COEFFICIENT_AUDIT` tests how changing a quantifier or
+a coefficient affects the conclusion.
 
 Checks performed by the build
 -----------------------------

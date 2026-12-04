@@ -73,27 +73,18 @@ theorem half_bound_of_arbitrary_errors {J L : ℝ}
   intro N hN
   exact coefficientBound_of_arbitrary_error (h N hN)
 
-/-- The parameter order at a fixed index, made literal.
-
-The quantities `N`, `J`, `L`, `A`, and `B` are fixed before `ε` and `θ`;
-in particular, the constants cannot depend on those error parameters.
-After `ε` has been fixed, `θ` is chosen, and the sieve and expansion data
-may then depend on `N`, `ε`, and `θ`. The moving-parameter limit has
-already produced the displayed inequality. The proof sends `θ` to zero
-and then `ε` to zero, keeping `N` fixed. The auxiliary type can contain
-the finite set of places, the exponent cutoff, the walk-length constant,
-and the other choices made at that stage.
--/
-theorem coefficientBound_from_manuscript_order
-    {N : ℕ} {J L A B : ℝ}
+/-- At a fixed index the theta-error coefficients may depend on epsilon.
+They must be fixed while theta tends to zero. -/
+theorem coefficientBound_with_varying_error_constants
+    {N : ℕ} {J L : ℝ} {A B : ℝ → ℝ}
     {Auxiliary : ℕ → ℝ → ℝ → Type}
     (hN : 3 ≤ N)
     (h : ∀ ε : ℝ, 0 < ε → ε < (2 : ℝ) * N - 4 →
       ∃ θ₀ : ℝ, 0 < θ₀ ∧
         ∀ θ : ℝ, 0 < θ → θ < θ₀ →
         ∃ _aux : Auxiliary N ε θ,
-          ((2 : ℝ) * N - 4 - ε) * (J - A * θ) ≤
-            (((2 : ℝ) * N - 1) / 2) * (L + B * θ)) :
+          ((2 : ℝ) * N - 4 - ε) * (J - A ε * θ) ≤
+            (((2 : ℝ) * N - 1) / 2) * (L + B ε * θ)) :
     CoefficientBound N J L := by
   have hAfterEpsilon : ∀ ε : ℝ, 0 < ε →
       ε < (2 : ℝ) * N - 4 →
@@ -107,18 +98,18 @@ theorem coefficientBound_from_manuscript_order
         (tendsto_one_div_add_atTop_nhds_zero_nat :
           Filter.Tendsto (fun n : ℕ => (1 : ℝ) / (n + 1)) Filter.atTop (nhds 0))
     have hleft : Filter.Tendsto
-        (fun n => ((2 : ℝ) * N - 4 - ε) * (J - A * θseq n))
+        (fun n => ((2 : ℝ) * N - 4 - ε) * (J - A ε * θseq n))
         Filter.atTop
         (nhds (((2 : ℝ) * N - 4 - ε) * J)) := by
       simpa using
-        ((tendsto_const_nhds.sub (hθzero.const_mul A)).const_mul
+        ((tendsto_const_nhds.sub (hθzero.const_mul (A ε))).const_mul
           ((2 : ℝ) * N - 4 - ε))
     have hright : Filter.Tendsto
-        (fun n => (((2 : ℝ) * N - 1) / 2) * (L + B * θseq n))
+        (fun n => (((2 : ℝ) * N - 1) / 2) * (L + B ε * θseq n))
         Filter.atTop
         (nhds ((((2 : ℝ) * N - 1) / 2) * L)) := by
       simpa using
-        ((tendsto_const_nhds.add (hθzero.const_mul B)).const_mul
+        ((tendsto_const_nhds.add (hθzero.const_mul (B ε))).const_mul
           (((2 : ℝ) * N - 1) / 2))
     apply le_of_tendsto_of_tendsto hleft hright
     have heventuallySmall : ∀ᶠ n in Filter.atTop, θseq n < θ₀ :=
@@ -156,6 +147,31 @@ theorem coefficientBound_from_manuscript_order
       apply (div_le_one hden).2
       norm_num
     linarith
+
+/-- The parameter order at a fixed index, made literal.
+
+The quantities `N`, `J`, `L`, `A`, and `B` are fixed before `ε` and `θ`;
+in particular, the constants cannot depend on those error parameters.
+After `ε` has been fixed, `θ` is chosen, and the sieve and expansion data
+may then depend on `N`, `ε`, and `θ`. The moving-parameter limit has
+already produced the displayed inequality. The proof sends `θ` to zero
+and then `ε` to zero, keeping `N` fixed. The auxiliary type can contain
+the finite set of places, the exponent cutoff, the walk-length constant,
+and the other choices made at that stage.
+-/
+theorem coefficientBound_from_manuscript_order
+    {N : ℕ} {J L A B : ℝ}
+    {Auxiliary : ℕ → ℝ → ℝ → Type}
+    (hN : 3 ≤ N)
+    (h : ∀ ε : ℝ, 0 < ε → ε < (2 : ℝ) * N - 4 →
+      ∃ θ₀ : ℝ, 0 < θ₀ ∧
+        ∀ θ : ℝ, 0 < θ → θ < θ₀ →
+        ∃ _aux : Auxiliary N ε θ,
+          ((2 : ℝ) * N - 4 - ε) * (J - A * θ) ≤
+            (((2 : ℝ) * N - 1) / 2) * (L + B * θ)) :
+    CoefficientBound N J L :=
+  coefficientBound_with_varying_error_constants
+    (A := fun _ => A) (B := fun _ => B) hN h
 
 /-- The fixed-index bounds give the limiting coefficient after the auxiliary
 parameters have been removed separately for each index. -/

@@ -28,6 +28,9 @@ expansion rates of a Chebyshev recurrence.  At the original real place that
 inequality is already an equality; the remaining local terms must vanish,
 which supplies the arithmetic data in Takeuchi's criterion.
 
+Follow the :doc:`MANUSCRIPT_MAP` to compare individual steps of both
+arguments with the statements checked by Lean.
+
 .. toctree::
    :maxdepth: 2
    :caption: Mathematical guide
@@ -44,6 +47,8 @@ which supplies the arithmetic data in Takeuchi's criterion.
    :caption: Verification and sources
 
    formal_contract
+   MANUSCRIPT_MAP
+   COEFFICIENT_AUDIT
    nonvacuity
    source_interfaces
    reproducibility
@@ -52,8 +57,9 @@ which supplies the arithmetic data in Takeuchi's criterion.
 Current status
 --------------
 
-The focused and companion texts are unattributed working papers.  Nikolay
-Bogachev is the author of the positive-trace-gap manuscript.  The compact
+The compact manuscript carries the byline Nikolay Bogachev and Alexander
+Kolpakov. The companion is an unattributed working paper. Nikolay Bogachev
+is the sole author of the positive-trace-gap manuscript.  The compact
 arithmeticity theorem would settle the compact cases of the Schmutz
 linear-growth and Sarnak bounded-clustering conjectures.  It is presented in
 a public pre-release and requires independent expert verification before it

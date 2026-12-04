@@ -1,9 +1,9 @@
 Consistency of the formal hypotheses
 ====================================
 
-The principal Lean theorem is conditional.  Two elementary tests clarify what
-its assumptions say: they can all hold simultaneously as logical data, and
-the formal critical-growth predicate by itself does not imply arithmeticity.
+The October ordered local-expansion and arithmetic inputs can hold together
+as logical data. Two finite examples check that consistency and show why the
+formal critical-growth predicate by itself cannot imply arithmeticity.
 
 A finite consistency example
 ----------------------------
@@ -72,7 +72,7 @@ intended model, the abstract carriers and predicates are read as follows:
      - :math:`\mathcal J_{k_y}(\operatorname{Tr}_y b)` at eligible algebraic
        characters
 
-The table in ``formal/MANUSCRIPT_MAP.md`` compares this interpretation field
+The :doc:`MANUSCRIPT_MAP` compares this interpretation field
 by field. The comparison is necessarily mathematical rather than formal: the
 Lean project does not define character varieties, number fields, or Fuchsian
 groups.
@@ -83,6 +83,7 @@ A worked audit of the numerical estimate
 
 ``TraceSparsity/CoefficientAudit.lean`` adds 25 checked declarations for the
 English-to-Lean translation of the local-expansion estimate and its limits.
+The :doc:`COEFFICIENT_AUDIT` gives the signatures and the examples.
 The external results supplying that estimate are accepted as inputs. The
 checks concern the domains, hypotheses, quantifier order, error terms, and
 conclusion of the statement used by Lean.

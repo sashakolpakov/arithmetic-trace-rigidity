@@ -67,8 +67,8 @@ Why exponent one is critical here
 
 A hyperbolic ball of radius :math:`R` contains :math:`e^{R+O(1)}` group
 elements.  Under trace-growth exponent :math:`\sigma`, it contributes only
-:math:`e^{\sigma R/2+o(R)}` distinct trace values.  The trace-graph argument
-eventually yields
+:math:`e^{\sigma R/2+o(R)}` distinct trace values.  Write :math:`D_m=d_x(o,a_mo)` for the displacement of the moving
+element. The trace-graph argument gives
 
 .. math::
 
@@ -80,3 +80,12 @@ At :math:`\sigma=1`, the auxiliary-radius term cancels.  If
 :math:`\sigma>1`, a positive multiple of :math:`R` remains, so this argument
 does not prove the local expansion theorem.  Thus this trace-graph
 calculation reaches exponent one, but no larger exponent.
+
+
+The determinant argument reaches the same threshold. At displacement
+radius :math:`R=Cm` write :math:`T=e^{R/2}`. The lower count supplies
+a factor :math:`T^2` from the ball volume. The two shifted supports at
+exponent one cost :math:`T^2e^{(2N-1)D_m/2+o(m)}` in all. Here the
+excess over linear growth is subexponential because :math:`C,N` are
+fixed before the limit in :math:`m`. The details are in
+:doc:`recurrence_graph`.

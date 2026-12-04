@@ -1,6 +1,8 @@
 import TraceSparsity.Chebyshev
 import TraceSparsity.MovingFiberIdentity
 import TraceSparsity.CongruenceWedge
+import TraceSparsity.DeterminantModulus
+import TraceSparsity.SingleSpecialization
 import TraceSparsity.Arithmeticity
 import TraceSparsity.ContractAudit
 import TraceSparsity.CoefficientAudit
@@ -17,6 +19,21 @@ mathematical meaning of every such hypothesis is recorded in
 
 namespace TraceSparsity
 
+#print axioms q_add_succ
+#print axioms determinant_recurrence
+#print axioms unimodular_power
+#print axioms scalar_power_of_recurrence_zero
+#print axioms determinant_trace_residue
+#print axioms determinant_trace_fiber_lower
+#print axioms determinant_residue_cauchy
+#print axioms determinant_radius_cancellation
+#print axioms critical_support_loss
+#print axioms critical_log_support
+#print axioms coefficientBound_with_varying_error_constants
+#print axioms determinant_height_of_estimates
+#print axioms arithmetic_of_single_specialization
+#print axioms arithmetic_from_determinant_estimates
+#print axioms arithmetic_from_product_estimates
 #print axioms q_cassini
 #print axioms traceRec_succ_eq
 #print axioms two_trace_projections

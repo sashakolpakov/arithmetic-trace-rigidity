@@ -1,9 +1,9 @@
 # Focused-manuscript-to-Lean correspondence
 
-This file maps the Lean project to `paper/compact-trace-rigidity.tex`, the
+This file maps the Lean project to `manuscripts/compact-trace-rigidity.tex`, the
 focused manuscript.  It does **not** claim to formalize
-`paper/trace-gap-companion.tex` or Bogachev's
-`paper/positive-trace-gap.tex`.
+`manuscripts/trace-gap-companion.tex` or Bogachev's
+`manuscripts/positive-trace-gap.tex`.
 
 The Lean project has two parts:
 
@@ -19,16 +19,65 @@ manuscript derives from several external theorems.  These are labelled
 **proved in the manuscript and assumed by Lean** below.  They are not presented
 as verbatim statements from the literature.
 
+## Two moduli and one algebraic specialization
+
+The two proofs apply to the same fixed surface and use different ideals.
+The November draft writes the recurrence as C, the revised paper uses q,
+and Lean writes its evaluation at x as `q x n`. In
+the product argument the divisor comes from `C_{N−1} C_N`, and a bound on the
+number of paths through a middle vertex controls the trace graph. In Section
+`sec:determinant` the congruence is taken modulo a divisor of `C_{2N−1}`.
+A scalar matrix relates the two endpoint traces. The following declarations
+give the correspondence for the determinant argument.
+
+| Manuscript step | Lean declaration | Hypotheses and conclusion |
+|---|---|---|
+| Determinant of the two trace projections | `q_add_succ`, `determinant_recurrence` | With `n = N−1`, the recurrence addition law yields `C_{2N−1} = C_N² − C_{N−1}²` over every commutative ring. |
+| Scalar power modulo the divisor | `unimodular_power`, `scalar_power_of_recurrence_zero`, `determinant_trace_residue` | From `det A = 1`, prove the matrix recurrence by Cayley–Hamilton. If the odd recurrence value vanishes in the quotient, the scalar power has coefficient `−C_{2N−2}`. Cassini gives its square one. Taking the trace after multiplication by any matrix gives the scalar congruence. Substitute the reduction of `a^{−(N−1)}γ` for that matrix. |
+| Mass available at each residue in Proposition `prop:det-count` | `determinant_trace_fiber_lower` | In a finite commutative ring, sending `(a,u)` to the matrix with top-left entry `a`, lower-left entry the unit `u`, and prescribed trace and determinant is injective. The lower bound is exactly `card R * card Rˣ`. Uniform distribution of the lattice points among matrices remains an analytic input. |
+| Equation `eq:det-cauchy` | `determinant_residue_cauchy` | Given nonnegative populations and a permutation σ, a uniform lower bound `w² ≤ Aᵢ B_{σi}` yields `(qw)² ≤ (ΣA)(ΣB)`. In the revision the bins count signed specialized values. On paper, squared-trace persistence at x bounds the union of bins at y, allowing two signs, and the uniform multiplicity estimate bounds the elements per pair. |
+| Cancellation of the counting radius | `determinant_radius_cancellation` | With `q=card R`, assume `cT²α ≤ qM Aᵢ B_{σi}` and `(ΣA)(ΣB) ≤ k T² U`. The conclusion is `qcα ≤ kMU`. The finite set is nonempty and `T,c,α,M` are positive. |
+| Critical growth at an exponential radius | `critical_support_loss`, `critical_log_support` | For logarithmic radius `Sₘ ≤ slope·(m+1)` and logarithmic count `aₘ ≤ (1+η)Sₘ+Kη` eventually for every positive η, the positive excess `max(0,(aₘ−Sₘ)/(m+1))` tends to zero. The slope is fixed before η, while `Kη` and the eventual threshold may depend on η. Apply this separately to the two supports. |
+| Proposition `prop:det-divisor` and the upper count, followed by the four limits | `DeterminantHeightEstimates`, `determinant_height_of_estimates` | The combined normalized eventual lower/upper inequality is an explicit premise. The written estimates give coefficients uniform in `N, ε` inside the two parentheses. Lean proves the limit even for coefficients depending on `N, ε`, as permitted in the November version. The analytic construction of that premise from the selected ideals, counting radii, and fiber estimates remains on paper. |
+
+The shared endpoint in Section `sec:arithmeticity` has two formal entry
+points. `arithmetic_from_product_estimates` applies the ordered product
+argument to the chosen eligible point. `arithmetic_from_determinant_estimates`
+applies the determinant estimates there, including the separate central case.
+Both call `arithmetic_of_single_specialization`. The selected `y` and its
+eligibility enter as arguments. The existence of this point is the
+specialization argument in the manuscript.
+
+| Field of `SingleSpecializationInputs` | Interpretation and use |
+|---|---|
+| `square`, `squareAtOriginal`, `squareAtSpecialization` | From a marked word of the full surface group form its square in the subgroup. The two length equalities let Lean pass a length bound from squares to every word. |
+| `decomposition`, `support`, `nonnegative`, `offSupport` | At the given algebraic point, height equals half its distinguished length plus a finite sum of weighted terms from other places. Lean derives the lower bound and, after identifying lengths, proves every other contribution zero, including those outside the support. |
+| `markedRigidity`, `identifiedLengths`, `transferAlgebraicity` | Marked length domination implies equality of the marked surfaces by Corollary `cor:specialization-rigidity`. Equality gives equal lengths, conjugacy of the projective holonomies, and algebraicity of the original lift. These geometric and representation-theoretic facts enter explicitly. |
+| `vanishingConsequences` | The manuscript uses integrality at finite places and the bounds at other archimedean places of the trace field generated by the square-subgroup traces. Agreement there after identification transfers the three trace conditions to the original subgroup. Lean assumes this arithmetic translation. |
+| `finiteCovolume`, `takeuchi`, `finiteIndex`, `ascent` | Takeuchi's implication applies to the square subgroup. Arithmeticity then passes to the full surface group. The passage from a surface to a compact orbifold lies outside the model. |
+
+The paper also concludes that the square subgroup is derived from a quaternion
+algebra. The predicate `SquareSubgroupArithmetic` records the arithmeticity
+consequence needed for ascent to the full group. Containment in the norm-one
+group of an order is a stronger assertion established in the paper.
+
+The October entry points in `Arithmeticity.lean` retain a different order
+of deductions for compatibility. They deduce algebraicity at the original
+point and invoke persistent local expansion there a second time. The shared
+endpoint above uses a single witness and a single instance of the height
+theorem. All fields named `ArithmeticInputs.*` below belong to the October
+interface.
+
 ## Kernel-checked calculations
 
 | Manuscript calculation | Lean declaration | What is checked |
 |---|---|---|
 | Chebyshev recurrence and Cassini identity | `q_cassini`, `q_consecutive_bezout` | Polynomial identities over every commutative ring |
-| Positive and negative scalar recurrence projections | `traceRec_succ_eq`, `negativeTraceRec_succ_succ`, `two_trace_projections` | Scalar recurrence identities; the Cayley--Hamilton realization as matrix traces is outside the model |
-| Quadratic elimination for the fibers of \((\operatorname{tr}g,\operatorname{tr}(a_mg))\) | `moving_fiber_quadratic_identity` | Direct elimination from two determinant-one equations and the trace equation |
+| Positive and negative scalar recurrence projections | `traceRec_succ_eq`, `negativeTraceRec_succ_succ`, `two_trace_projections` | Scalar recurrence identities. The determinant module also proves the matrix-power and scalar trace identities used after reduction. |
+| Quadratic elimination for the fibers of $(\operatorname{tr}g,\operatorname{tr}(a_mg))$ | `moving_fiber_quadratic_identity` | Direct elimination from two determinant-one equations and the trace equation |
 | Fricke identity and factorization by the commutator trace | `fricke_trace_identity`, `moving_fiber_fricke_factorization`, `moving_fiber_rhs_eq_commutator` | Polynomial identities over every commutative ring |
 | Chinese-remainder restriction for the length-two-path map | `wedge_middle_congruent`, `wedge_triple_eq_of_same_middle` | A Bezout relation for `P,Q` confines equal-image middle coordinates modulo `PQ`; over a domain, the image and middle coordinate determine the whole path |
-| Counting length-two paths by residue classes | `principalResidueClass`, `wedge_fiber_card_le_principal_residue_class`, `congruence_wedge_bound_from_residue_classes` | Defines the finite class modulo `PQ`, derives the fiber bound from its maximum population, and proves `|E|² ≤ |V| M |X₋| |X₊|` |
+| Counting length-two paths by residue classes | `principalResidueClass`, `wedge_fiber_card_le_principal_residue_class`, `congruence_wedge_bound_from_residue_classes` | Defines the finite class modulo `PQ`, derives the fiber bound from its maximum population, and proves `∣E∣² ≤ ∣V∣ M ∣X₋∣ ∣X₊∣` |
 | Abstract finite-fiber counting | `card_le_fiberBound_mul_product`, `square_sum_degrees_le`, `abstract_congruence_wedge_bound` | Reusable factorization of the same finite-fiber and Cauchy--Schwarz argument |
 | Limit as the parameter `m` tends to infinity | `MovingLimitWitness`, `moving_parameter_limit` | Removal of the normalized `O(1)` and `o(m)` terms from the assumed eventual estimate |
 | Fixed-index bound and conversion to the shorter formulation | `coefficientBound_from_manuscript_order`, `coefficientBound_from_full_manuscript_estimate`, `OrderedLocalExpansionInputs.toLocalExpansionInputs` | Removes the first three limits and supplies an auxiliary mass without assuming convergence of divisor norms |
@@ -83,9 +132,9 @@ project does not define character varieties or surface groups in Lean.
 | `OrderedLocalExpansionInputs.centralLength` | The identity has translation length zero | Elementary manuscript fact. |
 | `persistent_local_expansion_ordered` | Theorem `thm:local-expansion` | Lean proves this deduction from the preceding assumptions, with all pre-limit parameters explicit. |
 | `ArithmeticInputs.distinguishedPersistent` | The original point `x` belongs to its rational Zariski closure and its own collision identities persist | Elementary consequence of the definitions. |
-| `ArithmeticInputs.specializationRigidity` | Corollary `cor:specialization-rigidity` and its invocation in the transcendental-character paragraph | **Proved in the manuscript and assumed by Lean.**  Algebraic Fuchsian specialization plus the local bound for `b=γ²` gives `ℓ_y(γ)≤ℓ_x(γ)` for every `γ`; Thurston's asymmetric length-spectrum rigidity forces `y=x`, ruling out transcendental `x`. |
+| `ArithmeticInputs.specializationRigidity` | Corollary `cor:specialization-rigidity` and the marked identification in Section `sec:arithmeticity` | **Proved in the manuscript and assumed by Lean.**  Algebraic Fuchsian specialization plus the local bound for `b=γ²` gives `ℓ_y(γ)≤ℓ_x(γ)` for every `γ`; Thurston's asymmetric length-spectrum rigidity forces `y=x`, ruling out transcendental `x`. |
 | `ArithmeticInputs.distinguishedLower` | The distinguished-place contribution `eq:distinguished-contribution` | Exact manuscript inequality, explicitly conditional in Lean on algebraicity of the distinguished character and on a nonidentity element. |
-| `ArithmeticInputs.equalityConsequences` | Algebraic-character paragraph in the proof of `thm:main-arithmeticity` | **Proved in the manuscript and assumed by Lean.**  Equality between local expansion and the distinguished contribution makes all other nonnegative local terms vanish, yielding integral traces, total reality, and bounded nondistinguished conjugates. |
+| `ArithmeticInputs.equalityConsequences` | Height-equality argument in the proof of `thm:main-arithmeticity` | **Proved in the manuscript and assumed by Lean.**  Equality between local expansion and the distinguished contribution makes all other nonnegative local terms vanish, yielding integral traces, total reality, and bounded nondistinguished conjugates. |
 | `ArithmeticInputs.squareSubgroupFiniteCovolume` | `Π/Π^(2) ≅ H₁(S,F₂)` is finite, so `Γ^(2)` is a cocompact lattice | Exact elementary group/geometric premise.  It is explicit because finite covolume is essential to the Takeuchi corollary. |
 | `ArithmeticInputs.takeuchi` | Theorem `input:takeuchi` | Exact direction used: a **finite-covolume** Fuchsian group with the listed trace-field, integrality, and conjugate-trace properties is arithmetic. |
 | `ArithmeticInputs.squareSubgroupFiniteIndex` | The same finite elementary-abelian quotient | Exact elementary premise, separated from finite covolume because it is used by the next implication. |
@@ -150,7 +199,7 @@ additional deductions in the manuscript; no converse is claimed.
 | Bombieri--Gubler, Theorem 6.4.1 (simultaneous-place Roth) | `input:roth`; Section `sec:roth-sieve` | Reduced-divisor lower bound entering `movingEstimate` | The restated Roth inequality is equivalent after the manuscript passes from the source's affine-target formulation to the displayed projective form by a Möbius transformation and matches the local normalizations; the reduced-divisor estimate is a proved consequence. |
 | Bombieri--Gubler, Theorem 1.6.8 (Northcott) and Kronecker's theorem | Uniform quadratic-divisor and unit count inside the moving two-trace-fiber argument | Subexponential fiber count inside `movingEstimate` | The two finiteness theorems imply the separation and counting consequences after the manuscript verifies bounded degree and height. |
 | Rational Noether normalization and the real inverse-function theorem | Proposition `prop:bounded-degree-specialization` | Algebraic faithful Fuchsian specializations in the rational closure | The standard theorems imply the proposition after the manuscript chooses the projection over `Q`, removes branch/nonflat loci, and restricts to the open Fuchsian component. |
-| Thurston, marked asymmetric length-spectrum rigidity | Corollary `cor:specialization-rigidity` and the final transcendental-character paragraph | Rigidity part of `specializationRigidity` | The minimal-stretch formula is used in its normalized marked form; the manuscript derives `ℓ_y≤ℓ_x`, so the source theorem implies `y=x`. |
+| Thurston, marked asymmetric length-spectrum rigidity | Corollary `cor:specialization-rigidity` and the marked identification in Section `sec:arithmeticity` | Rigidity part of `specializationRigidity` | The minimal-stretch formula is used in its normalized marked form; the manuscript derives `ℓ_y≤ℓ_x`, so the source theorem implies `y=x`. |
 | Matthews--Vaserstein--Weisfeiler, Weisfeiler Theorem 9.1.1, and Nori | `input:strong-approximation` and its following derivation | Uniform bounded congruence index and quotient size used in `movingEstimate` | The source theorems imply this statement after the manuscript verifies connectedness, simple connectivity, semisimplicity, trace-ring compatibility, and excludes finitely many primes. |
 | Salehi Golsefidy, Theorem 1 (bounded-power superapproximation) | `input:prime-square-mixing` and `input:bounded-exponent-counting` | Spectral gap at each fixed bound on prime exponents | The source theorem implies this statement after changing the finite generators and passing to the lazy walk.  No uniformity as the exponent bound tends to infinity is asserted. |
 | Brooks--Burger transfer, Burger Théorème B | Derivation following `input:bounded-exponent-counting` | Uniform spectral gap on the corresponding normal surface covers | The transfer theorem implies this statement once quotient expansion and normality, both checked in the manuscript, are supplied. |
@@ -202,3 +251,118 @@ equivalence or a one-way implication.
 The release scan must contain no project-specific `axiom`, `sorry`, or
 `admit`; `#print axioms` may report only the documented standard logical
 principles inherited from Mathlib.
+
+## Audited declaration index
+
+The names below use the common namespace `TraceSparsity`. The manuscript column gives the LaTeX label of the result or argument to which each row belongs. The two audit modules contain examples and counterexamples that test those arguments. The mathematical assumptions for the conditional results are recorded above.
+
+### Chebyshev.lean
+
+[Lean source](TraceSparsity/Chebyshev.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `q_cassini` | `eq:q-recurrence` | Derive the identity for consecutive terms used to exclude common primes. |
+| `traceRec_succ_eq`, `two_trace_projections` | `lem:matrix-recurrence` | Compute the two scalar trace projections from their initial values. |
+
+### MovingFiberIdentity.lean
+
+[Lean source](TraceSparsity/MovingFiberIdentity.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `moving_fiber_quadratic_identity` | `eq:quadratic-elimination` | Eliminate the entries using determinant one and the two prescribed traces. |
+| `fricke_trace_identity`, `moving_fiber_rhs_eq_commutator` | `eq:fricke-commutator` | Compute the commutator trace and factor the right side of the norm equation. |
+
+### CongruenceWedge.lean
+
+[Lean source](TraceSparsity/CongruenceWedge.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `wedge_middle_congruent`, `wedge_triple_eq_of_same_middle` | `lem:congruence-wedge` | Equal wedge images determine the middle residue. Over a domain the middle entry and the image recover the triple under the stated nonvanishing assumptions. |
+| `wedge_fiber_card_le_congruence_class`, `wedge_fiber_card_le_principal_residue_class` | `lem:congruence-wedge` | Bound the number of triples in a fiber by the population of one middle-coordinate residue class. |
+| `card_le_fiberBound_mul_product`, `abstract_congruence_wedge_bound`, `congruence_wedge_bound_from_residue_classes` | `eq:congruence-wedge` | Bound a finite map by its multiplicity and the cardinalities of its coordinate supports, then combine that bound with the path count. |
+
+### DeterminantModulus.lean
+
+[Lean source](TraceSparsity/DeterminantModulus.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `q_add_succ`, `determinant_recurrence` | `sec:determinant` | The addition law identifies the determinant with the odd recurrence value. |
+| `unimodular_power`, `scalar_power_of_recurrence_zero`, `determinant_trace_residue` | `prop:det-count` | After reduction a vanishing recurrence coefficient gives a scalar power with unit scalar, hence the trace congruence after right multiplication. |
+| `determinant_trace_fiber_lower` | `prop:det-count` | Count distinct matrices of each prescribed trace over a finite commutative ring. |
+| `determinant_residue_cauchy`, `determinant_radius_cancellation` | `eq:det-cauchy` | Apply Cauchy–Schwarz to the permuted bins and cancel the common squared radius under the two counting bounds. |
+| `critical_support_loss`, `critical_log_support` | `prop:det-count` | The excess logarithmic support at a fixed radius slope is sublinear under critical growth. |
+
+### Asymptotics.lean
+
+[Lean source](TraceSparsity/Asymptotics.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `moving_parameter_limit` | `sec:proof-local` | Remove the two normalized constant errors and the vanishing remainder using the eventual inequality. |
+| `coefficientBound_with_varying_error_constants`, `coefficientBound_from_manuscript_order`, `coefficientBound_from_full_manuscript_estimate` | `sec:proof-local` | Pass to the fixed-index inequality. The first declaration allows the error coefficients of θ to depend on ε. The last starts before the moving-parameter limit. |
+| `half_bound_from_manuscript_order`, `half_bound_from_full_manuscript_estimate` | `sec:proof-local` | Remove the auxiliary errors in order and pass to the half-length coefficient. |
+| `half_bound_of_all_coefficients`, `half_bound_of_arbitrary_errors` | `thm:local-expansion` | Derive the limiting inequality from exact fixed-index bounds or from bounds with every positive additive error. |
+
+### ExternalInputs.lean
+
+[Lean source](TraceSparsity/ExternalInputs.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `OrderedLocalExpansionInputs.toLocalExpansionInputs` | `sec:proof-local` | Construct the shorter hypothesis package from the ordered one by using the fixed-index lower bound as the auxiliary mass. |
+
+### LocalExpansion.lean
+
+[Lean source](TraceSparsity/LocalExpansion.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `persistent_local_expansion`, `persistent_local_expansion_ordered` | `thm:local-expansion` | Deduce the persistent local height estimate from the post-limit or ordered product-modulus assumptions, treating the central case separately. |
+
+### SingleSpecialization.lean
+
+[Lean source](TraceSparsity/SingleSpecialization.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `determinant_height_of_estimates` | `sec:proof-local` | Pass from the combined determinant estimates to the local height inequality. |
+| `arithmetic_of_single_specialization` | `sec:arithmeticity` | Prove domination on all marked words using their squares. After applying rigidity, individual place contributions vanish and the supplied arithmetic implications apply. |
+| `arithmetic_from_determinant_estimates`, `arithmetic_from_product_estimates` | `thm:main-arithmeticity` | Deduce the conditional surface theorem by supplying the single-specialization argument with the chosen route's height bound. |
+
+### Arithmeticity.lean
+
+[Lean source](TraceSparsity/Arithmeticity.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `compact_critical_growth_from_inputs`, `compact_critical_growth_from_ordered_inputs` | `thm:main-arithmeticity` | October interface. Critical growth gives arithmeticity from post-limit or ordered local estimates and the original arithmetic inputs. |
+| `compact_schmutz_from_inputs`, `compact_schmutz_from_ordered_inputs` | `cor:schmutz-sarnak` | October interface. Use the supplied linear-to-critical implication. |
+| `compact_sarnak_from_inputs`, `compact_sarnak_from_ordered_inputs` | `cor:schmutz-sarnak` | October interface. Apply the additional bounded-clustering-to-linear implication. |
+
+### ContractAudit.lean
+
+[Lean source](TraceSparsity/ContractAudit.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `ContractAudit.ordered_contract_inhabited`, `ContractAudit.toy_ordered_certificate_applies`, `ContractAudit.toy_post_limit_certificate_applies` | `thm:main-arithmeticity` | Consistency audit of the October interface. The finite model realizes its hypotheses and both formulations accept the certificate. |
+| `ContractAudit.toy_noncentral_sharp` | `thm:local-expansion` | The noncentral element of the model attains positive height equal to half its length. |
+| `ContractAudit.critical_growth_alone_not_sufficient` | `thm:main-arithmeticity` | A second abstract datum satisfies the growth predicate and fails the arithmeticity predicate. The geometric theorem requires the other inputs. |
+
+### CoefficientAudit.lean
+
+[Lean source](TraceSparsity/CoefficientAudit.lean)
+
+| Audited declarations | Manuscript | Role in the proof or audit |
+|---|---|---|
+| `CoefficientAudit.all_coefficients_iff`, `CoefficientAudit.all_coefficients_iff_half` | `sec:proof-local` | Classify the real data satisfying every fixed-index inequality, including the simpler characterization for nonnegative length. |
+| `CoefficientAudit.sharp_positive_family`, `CoefficientAudit.strict_positive_family`, `CoefficientAudit.zero_boundary`, `CoefficientAudit.negative_length_example`, `CoefficientAudit.negative_length_converse_fails` | `sec:proof-local` | Exhibit sharp, strict, boundary, and signed examples for the numerical implication and its converse. |
+| `CoefficientAudit.single_index_is_insufficient`, `CoefficientAudit.finite_prefix_is_insufficient`, `CoefficientAudit.unbounded_indices_suffice`, `CoefficientAudit.every_violation_has_a_failing_index` | `sec:proof-local` | Audit the range of indices and detect every violation of the limiting bound. |
+| `CoefficientAudit.strict_conclusion_is_false`, `CoefficientAudit.smaller_constant_is_false` | `thm:local-expansion` | The non-strict conclusion and its half-length coefficient are sharp in the numerical model. |
+| `CoefficientAudit.existential_error_is_insufficient`, `CoefficientAudit.one_epsilon_is_insufficient`, `CoefficientAudit.theta_dependent_constant_is_insufficient`, `CoefficientAudit.one_theta_is_insufficient` | `sec:proof-local` | Counterexamples isolate the required quantifiers on the auxiliary errors and the uniformity needed when θ varies. |
+| `CoefficientAudit.positive_moving_witness`, `CoefficientAudit.positive_moving_witness_applies`, `CoefficientAudit.sharp_ordered_estimate`, `CoefficientAudit.sharp_ordered_family_applies` | `sec:proof-local` | Construct moving witnesses and sharp ordered families and apply the production limit arguments. |
+| `CoefficientAudit.varying_data_is_insufficient`, `CoefficientAudit.nonvanishing_remainder_is_insufficient`, `CoefficientAudit.one_moving_index_is_insufficient`, `CoefficientAudit.moving_dependent_constant_is_insufficient` | `sec:proof-local` | Counterexamples test fixed data, decay of the normalized remainder, eventual validity, and independence of the constant from the moving index. |

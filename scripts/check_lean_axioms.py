@@ -13,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED_DECLARATIONS = {
+    "q_add_succ",
+    "determinant_recurrence",
+    "unimodular_power",
+    "scalar_power_of_recurrence_zero",
+    "determinant_trace_residue",
+    "determinant_trace_fiber_lower",
+    "determinant_residue_cauchy",
+    "determinant_radius_cancellation",
+    "critical_support_loss",
+    "critical_log_support",
+    "coefficientBound_with_varying_error_constants",
+    "determinant_height_of_estimates",
+    "arithmetic_of_single_specialization",
+    "arithmetic_from_determinant_estimates",
+    "arithmetic_from_product_estimates",
     "CoefficientAudit.varying_data_is_insufficient",
     "CoefficientAudit.moving_dependent_constant_is_insufficient",
     "half_bound_of_all_coefficients",

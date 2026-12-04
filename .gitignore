@@ -6,19 +6,52 @@
 __pycache__/
 *.py[cod]
 
-# Lean/Lake build cache (several gigabytes; never commit)
-formal/.lake/
+# Hexagon credentials, account settings, private receipts and upload staging
+# use the same .local convention at every depth as the CoxeterPolytopes project.
+*.local
+.env
+.env.*
 
-# Sphinx build output
-docs/_build/
+# Local publication and documentation builds
+/.publication/
+/dist/
+_build/
 
-# LaTeX intermediates.  The three release PDFs remain tracked.
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
-paper/*.toc
+# Lean and native compiler products
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.trace
+*.ir
+*.bc
+*.o
+*.a
+*.dylib
+*.so
+*.dll
+*.exe
+*.setup.json
+/formal/**/*.c
+/formal/**/*.c.hash
+
+# TeX output, including reading copies served by Pages
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi

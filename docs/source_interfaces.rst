@@ -25,7 +25,11 @@ manuscript; no converse is asserted.
      - Simultaneous-place Roth is translated from the source's affine-target
        formulation to the displayed projective form; the manuscript then proves the
        :math:`(2d-2-\varepsilon)` reduced-divisor inequality and specializes
-       it to :math:`q_{N-1}/q_N`.
+       it to :math:`q_{N-1}/q_N`. For the determinant argument, the fixed
+       ratio :math:`(q_N-q_{N-1})/(q_N+q_{N-1})` has degree :math:`N-1`.
+       The product of its numerator and denominator is :math:`q_{2N-1}`,
+       with :math:`2N-2` distinct roots. The same lemma gives the
+       required lower coefficient for the determinant divisor.
    * - Bombieri--Gubler, Theorem 1.6.8; Kronecker's theorem
      - Bounded-degree divisor and unit count
      - Implies
@@ -36,7 +40,9 @@ manuscript; no converse is asserted.
      - Implies
      - After verifying the restriction-of-scalars group hypotheses and
        excluding finitely many primes, strong approximation gives the
-       bounded-index congruence images used in the sieve.
+       bounded-index congruence images used in the sieve. The scalar count
+       also needs full reduction away from a finite set: an open subgroup
+       of the adelic product contains every factor outside a finite set.
    * - Salehi Golsefidy, Theorem 1
      - ``input:prime-square-mixing`` and
        ``input:bounded-exponent-counting``
@@ -83,4 +89,4 @@ statements named ``movingEstimate``, ``specializationRigidity``, and
 
 For the complete hypotheses, normalizations, and bibliographic data, consult
 the focused manuscript and its common bibliography.  The table matching these
-statements with Lean fields is ``formal/MANUSCRIPT_MAP.md``.
+statements with Lean fields is :doc:`MANUSCRIPT_MAP`.

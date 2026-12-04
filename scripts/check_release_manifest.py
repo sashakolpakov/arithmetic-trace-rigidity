@@ -11,11 +11,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "RELEASE_MANIFEST.md"
+MANIFEST = ROOT / "release" / "RELEASE_MANIFEST.md"
 EXPECTED_ARTIFACTS = {
-    "paper/compact-trace-rigidity.pdf",
-    "paper/trace-gap-companion.pdf",
-    "paper/positive-trace-gap.pdf",
+    "manuscripts/compact-trace-rigidity.pdf",
+    "manuscripts/trace-gap-companion.pdf",
+    "manuscripts/positive-trace-gap.pdf",
 }
 ROW = re.compile(
     r"^\| `(?P<path>[^`]+\.pdf)` \| (?P<pages>\d+) \| "
@@ -73,8 +73,7 @@ def main() -> int:
 
     actual_pdfs = {
         path.relative_to(ROOT).as_posix()
-        for path in ROOT.rglob("*.pdf")
-        if ".lake" not in path.parts
+        for path in (ROOT / "manuscripts").glob("*.pdf")
     }
     unexpected_pdfs = sorted(actual_pdfs - EXPECTED_ARTIFACTS)
     if unexpected_pdfs:

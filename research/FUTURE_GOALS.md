@@ -2,7 +2,7 @@
 
 **Literature status checked:** 22 September 2026<br>
 **Principal source inside this repository:**
-[*Kummer Division, Polynomial Secants, and Trace Rigidity*](./paper/trace-gap-companion.pdf)
+[*Kummer Division, Polynomial Secants, and Trace Rigidity*](https://sashakolpakov.github.io/arithmetic-trace-rigidity/trace-gap-companion.pdf)
 
 ## Purpose and status
 
